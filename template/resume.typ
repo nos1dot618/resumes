@@ -142,6 +142,9 @@
 
   if type(end-date) == str and end-date == "Present" {
     end-date = datetime.today()
+  } else if start-date.year() == end-date.year() and start-date.month() == end-date.month() {
+    // Single-month entries: show the month once.
+    return [#start-date.display("[month repr:short] [year]")]
   }
 
   return [
