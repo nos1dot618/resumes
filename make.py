@@ -47,8 +47,11 @@ def python():
 
 
 def subcommand_build():
-    # Rerun the build using the virtual environment's Python.
-    if Path(sys.executable).resolve() != Path(python()).resolve():
+    # Rerun the build using the virtual environment's Python. Compare prefixes, not
+    # executables: on macOS/Linux the venv's Python is a symlink to the base one.
+    if Path(sys.prefix).resolve() != VENV_DIR.resolve():
+        if not Path(python()).exists():
+            error("Virtual environment not found. Run 'make.py setup' first.", exit=True)
         subprocess.run([python(), __file__, "build"], check=True)
         return
 
@@ -78,14 +81,18 @@ def subcommand_build():
         info(f"Generated '{out_png}'.")
 
 
-def subcommand_setup():
+def setup_git_hooks():
+    if not Path(".git").exists():
+        info("Not a Git repository, skipped Git hooks.")
+        return
+
     try:
         subprocess.run(
             ["git", "config", "--unset-all", "core.hooksPath"],
             check=True,
         )
     except subprocess.CalledProcessError as e:
-        error(e.stderr.strip() or str(e))
+        error(str(e))
     except Exception as e:  # noqa: BLE001
         error(str(e))
     subprocess.run(
@@ -93,6 +100,10 @@ def subcommand_setup():
         check=True,
     )
     info("Configured Git hooks.")
+
+
+def subcommand_setup():
+    setup_git_hooks()
 
     subprocess.run(
         [sys.executable, "-m", "venv", str(VENV_DIR)],

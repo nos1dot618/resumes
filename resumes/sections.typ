@@ -24,7 +24,8 @@
   ]
 ]
 
-#let work-experience-section() = [
+// Set `backend` to true for Java/backend roles: it adds more ZL Technologies detail.
+#let work-experience-section(backend: false) = [
   #custom-title("Work Experience")[
     #work-heading(
       "Member of Technical Staff",
@@ -33,27 +34,35 @@
       datetime(year: 2025, month: 7, day: 1),
       "Present",
     )[
-      - Developed task synchronization and bulk parallel processing mechanisms across clusters within ZL's analytics module, achieving over 100% performance improvement.
-      - Implemented task completion time estimation and duplicate item detection for large-scale data loading workflows processing millions of items.
+      - Designed and implemented distributed task synchronization and bulk parallel processing in Java across clustered analytics workloads, more than doubling throughput.
+      #if backend [
+        - Optimized JVM performance and memory use by resolving execution bottlenecks and excessive heap allocations with VisualVM, Eclipse MAT, Java Flight Recorder (JFR), and JDK Mission Control (JMC).
+        - Developed a completion-time estimator combining live metrics with regression on historical workloads.
+        - Engineered duplicate detection for data ingestion pipelines processing millions of items.
+        - Extended legacy Apache Lucene index schemas with custom fields, data backfilling, and search support.
+      ] else [
+        - Optimized JVM performance and memory use with VisualVM, Eclipse MAT, and Java Flight Recorder.
+        - Built completion-time estimation and duplicate detection for pipelines ingesting millions of items.
+      ]
     ]
 
     #work-heading(
-      [Research Assistant | #emph(link("https://gitlab.com/vsqoe", "Gitlab Project Organization"))],
+      [Research Assistant | #emph(link("https://gitlab.com/vsqoe", "GitLab Project Organization"))],
       [Networks and Systems Security Lab - IIITD | #link("https://iiitd.ac.in/IHERN/joinus.php", "Website")],
       "Delhi, India",
       datetime(year: 2024, month: 5, day: 1),
-      datetime(year: 2025, month: 5, day: 1),
+      datetime(year: 2025, month: 6, day: 1),
     )[
-      - Researched mechanisms to mitigate video streaming quality degradation during fallback from QUIC to TCP caused by UDP blocking.
-      - Implemented QUIC-based notification signaling and kernel congestion window state reuse to bypass TCP slow start, reducing buffering and improving user experience during fallback transitions.
+      - Researched ways to limit video quality loss when UDP blocking forces QUIC-TCP transitions.
+      - Modified Chromium and OpenLiteSpeed to signal transitions over HTTP headers, and wrote eBPF programs that reuse congestion control state to reduce TCP slow start and buffering.
     ]
   ]
 ]
 
 #let awards-section(include-projects-brief: true) = [
   #custom-title("Awards")[
-    - Awarded the *Summer Undergraduate Research Fellowship* (2023) by *IRD-IIITD* #if include-projects-brief [for the project _"Utilizing Ultrasonic Distance Sensors as a Mapping Tool to Design User-Friendly CST"_].
-    - Awarded the *CHANAKYA Fellowship* (2024) by *iHub Anubhuti Foundation* #if include-projects-brief [for the project _"A Unified Approach to User Emotion Detection through Emojis and Textual Analysis"_].
+    - Awarded the *Summer Undergraduate Research Fellowship* (2023) by *IRD-IIITD*#if include-projects-brief [ for the project _"Utilizing Ultrasonic Distance Sensors as a Mapping Tool to Design User-Friendly CST"_].
+    - Awarded the *CHANAKYA Fellowship* (2024) by *iHub Anubhuti Foundation*#if include-projects-brief [ for the project _"A Unified Approach to User Emotion Detection through Emojis and Textual Analysis"_].
   ]
 ]
 

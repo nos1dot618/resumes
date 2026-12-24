@@ -1,5 +1,6 @@
 **.pdf
 **.png
+**.DS_Store
 !dist/*.pdf
 !dist/*.png
 dist/*.csv
