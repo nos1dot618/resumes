@@ -25,7 +25,8 @@
 ]
 
 // Set `backend` to true for Java/backend roles: it adds more ZL Technologies detail.
-#let work-experience-section(backend: false) = [
+// Set `systems` to true for kernel/debugging roles: it adds more diagnostics and eBPF detail.
+#let work-experience-section(backend: false, systems: false) = [
   #custom-title("Work Experience")[
     #work-heading(
       "Member of Technical Staff",
@@ -40,6 +41,9 @@
         - Developed a completion-time estimator combining live metrics with regression on historical workloads.
         - Engineered duplicate detection for data ingestion pipelines processing millions of items.
         - Extended legacy Apache Lucene index schemas with custom fields, data backfilling, and search support.
+      ] else if systems [
+        - Diagnosed execution bottlenecks, excessive heap allocations, and memory inefficiencies in the JVM using Eclipse MAT, Java Flight Recorder, VisualVM, and JDK Mission Control.
+        - Built completion-time estimation and duplicate detection for pipelines ingesting millions of items.
       ] else [
         - Optimized JVM performance and memory use with VisualVM, Eclipse MAT, and Java Flight Recorder.
         - Built completion-time estimation and duplicate detection for pipelines ingesting millions of items.
@@ -54,7 +58,12 @@
       datetime(year: 2025, month: 6, day: 1),
     )[
       - Researched ways to limit video quality loss when UDP blocking forces QUIC-TCP transitions.
-      - Modified Chromium and OpenLiteSpeed to signal transitions over HTTP headers, and wrote eBPF programs that reuse congestion control state to reduce TCP slow start and buffering.
+      #if systems [
+        - Modified Chromium's network stack to detect UDP connectivity changes, and extended OpenLiteSpeed to pass congestion control state to the Linux kernel through eBPF maps.
+        - Wrote eBPF programs in C that trace TCP state through kernel tracepoints and adjust the congestion window at runtime, with Shell and Python tooling to collect and process the logs.
+      ] else [
+        - Modified Chromium and OpenLiteSpeed to signal transitions over HTTP headers, and wrote eBPF programs that reuse congestion control state to reduce TCP slow start and buffering.
+      ]
     ]
   ]
 ]
